@@ -76,6 +76,12 @@ section { display: flex; flex-direction: column; gap: .9rem; }
 .env.gone { animation: vanish .5s ease forwards; }
 @keyframes vanish { to { transform: scale(.6) translateY(-20px); opacity: 0; } }
 .grid.locked .env { filter: saturate(.55) brightness(.85); }
+header { position: relative; }
+.sloth { position: absolute; top: calc(-1 * env(safe-area-inset-top, 0px) - 2.5rem + 4px); width: clamp(74px, 21vw, 130px); height: auto; transform-origin: 50% 0; animation: sway 4s ease-in-out infinite; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35)); pointer-events: none; }
+.sloth.left { left: -6px; }
+.sloth.right { right: -6px; animation-name: sway-r; animation-delay: -2s; }
+@keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes sway-r { 0%,100% { transform: scaleX(-1) rotate(-3deg); } 50% { transform: scaleX(-1) rotate(3deg); } }
 .santa { width: clamp(120px, 34vw, 170px); height: auto; margin: 0 auto -.4rem; display: block; animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
 @keyframes bob { 50% { transform: translateY(-6px) rotate(-2deg); } }
 .env .deco { position: absolute; z-index: 1; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
@@ -181,12 +187,40 @@ footer { text-align: center; }
       <path d="M50 18 L59 41 L84 42 L64 57 L71 82 L50 67 L29 82 L36 57 L16 42 L41 41 Z" fill="#fff"/>
       <path d="M50 30 L55 45 L70 46 L58 55 L62 70 L50 61 L38 70 L42 55 L30 46 L45 45 Z" fill="#e2b04a"/>
     </symbol>
+    <symbol id="sloth" viewBox="0 0 120 150">
+      <path d="M0 8 Q60 2 120 10" fill="none" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round"/>
+      <path d="M92 6 C98 -2 108 0 110 6 C104 6 100 10 92 6Z M92 6 C96 14 106 16 110 12 C104 10 98 10 92 6Z" fill="#2f7a5a"/>
+      <circle cx="92" cy="8" r="3.5" fill="#d23347"/>
+      <path d="M40 84 Q30 46 32 10" fill="none" stroke="#8f6e50" stroke-width="15" stroke-linecap="round"/>
+      <path d="M80 84 Q90 46 88 10" fill="none" stroke="#8f6e50" stroke-width="15" stroke-linecap="round"/>
+      <path d="M26 6 q2 8 4 9 M32 5 q1 8 2 10 M38 6 q0 8 0 10" stroke="#3b2a1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M82 6 q0 8 0 10 M88 5 q-1 8 -2 10 M94 6 q-2 8 -4 9" stroke="#3b2a1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="44" cy="136" rx="10" ry="12" fill="#7f6046"/><ellipse cx="76" cy="136" rx="10" ry="12" fill="#7f6046"/>
+      <ellipse cx="60" cy="106" rx="34" ry="36" fill="#9c7a5b"/>
+      <ellipse cx="60" cy="112" rx="21" ry="24" fill="#b8987a"/>
+      <circle cx="60" cy="64" r="27" fill="#9c7a5b"/>
+      <ellipse cx="60" cy="68" rx="22" ry="18" fill="#efe0c8"/>
+      <ellipse cx="49" cy="65" rx="9" ry="5.5" fill="#4a3526" transform="rotate(-18 49 65)"/>
+      <ellipse cx="71" cy="65" rx="9" ry="5.5" fill="#4a3526" transform="rotate(18 71 65)"/>
+      <circle cx="50" cy="64" r="2.6" fill="#fff"/><circle cx="70" cy="64" r="2.6" fill="#fff"/>
+      <ellipse cx="60" cy="73" rx="4.5" ry="3.2" fill="#3b2a1c"/>
+      <path d="M53 78 Q60 84 67 78" fill="none" stroke="#3b2a1c" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="44" cy="75" r="4" fill="#f29b9b" opacity=".6"/><circle cx="76" cy="75" r="4" fill="#f29b9b" opacity=".6"/>
+      <path d="M30 88 Q60 100 90 88 L90 98 Q60 110 30 98Z" fill="#d23347"/>
+      <path d="M38 91 v10 M50 94 v11 M62 95 v11 M74 94 v10 M84 91 v9" stroke="#fff" stroke-width="3"/>
+      <path d="M70 100 l6 26 l10 -3 l-6 -24z" fill="#d23347"/><path d="M73 112 l9 -2 M75 120 l9 -2" stroke="#fff" stroke-width="3"/>
+      <path d="M33 52 C34 24 70 14 92 26 C106 34 108 50 104 60 L94 58 C94 46 86 40 76 40 C60 40 52 46 50 52Z" fill="#c8293f"/>
+      <rect x="30" y="46" width="58" height="13" rx="6.5" fill="#fff" transform="rotate(-6 59 52)"/>
+      <circle cx="104" cy="62" r="8" fill="#fff"/>
+    </symbol>
   </defs>
 </svg>
 
 
 <div class="wrap">
   <header>
+    <svg class="sloth left" viewBox="0 0 120 150" aria-hidden="true"><use href="#sloth"/></svg>
+    <svg class="sloth right" viewBox="0 0 120 150" aria-hidden="true"><use href="#sloth"/></svg>
     <svg class="santa" viewBox="0 0 200 200" role="img" aria-label="Дядо Коледа">
       <ellipse cx="100" cy="122" rx="46" ry="42" fill="#f6c9a8"/>
       <path d="M50 116 Q46 176 100 194 Q154 176 150 116 Q142 142 122 140 Q100 154 78 140 Q58 142 50 116Z" fill="#fff"/>
