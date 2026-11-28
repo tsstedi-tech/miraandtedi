@@ -76,6 +76,13 @@ section { display: flex; flex-direction: column; gap: .9rem; }
 .env.gone { animation: vanish .5s ease forwards; }
 @keyframes vanish { to { transform: scale(.6) translateY(-20px); opacity: 0; } }
 .grid.locked .env { filter: saturate(.55) brightness(.85); }
+.santa { width: clamp(120px, 34vw, 170px); height: auto; margin: 0 auto -.4rem; display: block; animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-2deg); } }
+.env .deco { position: absolute; z-index: 1; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.env .deco.main { right: 4%; bottom: 4%; width: 34%; height: auto; transform: rotate(8deg); }
+.env .deco.holly { left: 3%; bottom: 3%; width: 24%; height: auto; transform: rotate(-12deg); }
+.env:not(:disabled):hover .deco.main { animation: wiggle .5s ease; }
+@keyframes wiggle { 30% { transform: rotate(-6deg) scale(1.08); } 60% { transform: rotate(12deg) scale(1.08); } }
 
 .hint { color: var(--muted); margin: 0; }
 .status { color: var(--muted); text-align: center; margin: 0; }
@@ -120,9 +127,81 @@ footer { text-align: center; }
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="d-snowman" viewBox="0 0 100 100">
+      <circle cx="50" cy="30" r="21" fill="#b97a3f"/><circle cx="50" cy="67" r="29" fill="#b97a3f"/>
+      <circle cx="50" cy="30" r="17" fill="#fff"/><circle cx="50" cy="67" r="25" fill="#fff"/>
+      <path d="M33 45 Q50 52 67 45 L67 51 Q50 58 33 51 Z" fill="#d23347"/><rect x="58" y="48" width="8" height="16" rx="3" fill="#d23347"/>
+      <circle cx="43" cy="26" r="2.6" fill="#2a2320"/><circle cx="57" cy="26" r="2.6" fill="#2a2320"/>
+      <path d="M50 30 L63 33 L50 35 Z" fill="#f08a24"/>
+      <circle cx="50" cy="62" r="3" fill="#2f7a5a"/><circle cx="50" cy="72" r="3" fill="#2f7a5a"/><circle cx="50" cy="82" r="3" fill="#2f7a5a"/>
+    </symbol>
+    <symbol id="d-ginger" viewBox="0 0 100 100">
+      <g fill="#b97a3f">
+        <circle cx="50" cy="22" r="16"/><rect x="31" y="34" width="38" height="40" rx="16"/>
+        <rect x="12" y="38" width="76" height="15" rx="7.5"/>
+        <rect x="31" y="62" width="15" height="34" rx="7.5" transform="rotate(12 38 66)"/>
+        <rect x="54" y="62" width="15" height="34" rx="7.5" transform="rotate(-12 62 66)"/>
+      </g>
+      <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+        <path d="M16 41 q3 4 0 9"/><path d="M84 41 q-3 4 0 9"/><path d="M43 27 q7 6 14 0"/>
+        <path d="M30 90 q6 -3 11 1"/><path d="M59 91 q5 -4 11 -1"/>
+      </g>
+      <circle cx="44" cy="19" r="2.4" fill="#fff"/><circle cx="56" cy="19" r="2.4" fill="#fff"/>
+      <circle cx="50" cy="46" r="3" fill="#d23347"/><circle cx="50" cy="57" r="3" fill="#2f7a5a"/><circle cx="50" cy="68" r="3" fill="#d23347"/>
+    </symbol>
+    <symbol id="d-holly" viewBox="0 0 100 100">
+      <path d="M50 55 C30 30 10 40 6 30 C14 50 4 58 16 66 C26 62 34 70 50 55Z" fill="#2f7a5a"/>
+      <path d="M50 55 C70 30 90 40 94 30 C86 50 96 58 84 66 C74 62 66 70 50 55Z" fill="#3d9a70"/>
+      <circle cx="44" cy="58" r="8" fill="#d23347"/><circle cx="57" cy="58" r="8" fill="#e0465a"/><circle cx="50" cy="68" r="8" fill="#b3263a"/>
+      <circle cx="41" cy="55" r="2" fill="#fff" opacity=".7"/><circle cx="54" cy="55" r="2" fill="#fff" opacity=".7"/>
+    </symbol>
+    <symbol id="d-candy" viewBox="0 0 100 100">
+      <path d="M58 92 L58 36 Q58 12 38 12 Q20 12 20 32" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+      <path d="M58 92 L58 36 Q58 12 38 12 Q20 12 20 32" fill="none" stroke="#d23347" stroke-width="13" stroke-dasharray="7 9"/>
+      <circle cx="76" cy="74" r="13" fill="#2f7a5a"/><path d="M70 66 L82 82 M82 66 L70 82" stroke="#fff" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="d-ornament" viewBox="0 0 100 100">
+      <path d="M50 4 q-8 0 -8 8" fill="none" stroke="#e2b04a" stroke-width="3"/>
+      <rect x="40" y="14" width="20" height="12" rx="3" fill="#e2b04a"/>
+      <circle cx="50" cy="60" r="34" fill="#2f7a5a"/>
+      <path d="M17 54 Q50 66 83 54 L84 64 Q50 76 16 64 Z" fill="#e2b04a"/>
+      <circle cx="35" cy="44" r="4" fill="#fff"/><circle cx="62" cy="40" r="3" fill="#fff"/><circle cx="50" cy="82" r="3.5" fill="#fff"/>
+      <ellipse cx="38" cy="38" rx="7" ry="4" fill="#fff" opacity=".35" transform="rotate(-30 38 38)"/>
+    </symbol>
+    <symbol id="d-tree" viewBox="0 0 100 100">
+      <rect x="44" y="80" width="12" height="16" rx="2" fill="#7a4a24"/>
+      <path d="M50 10 L80 50 L66 50 L88 82 L12 82 L34 50 L20 50 Z" fill="#2f7a5a"/>
+      <path d="M50 4 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#e2b04a"/>
+      <circle cx="42" cy="42" r="3.5" fill="#d23347"/><circle cx="58" cy="58" r="3.5" fill="#e2b04a"/><circle cx="36" cy="70" r="3.5" fill="#fff"/><circle cx="66" cy="74" r="3.5" fill="#d23347"/>
+    </symbol>
+    <symbol id="d-star" viewBox="0 0 100 100">
+      <circle cx="50" cy="52" r="40" fill="#b97a3f"/>
+      <path d="M50 18 L59 41 L84 42 L64 57 L71 82 L50 67 L29 82 L36 57 L16 42 L41 41 Z" fill="#fff"/>
+      <path d="M50 30 L55 45 L70 46 L58 55 L62 70 L50 61 L38 70 L42 55 L30 46 L45 45 Z" fill="#e2b04a"/>
+    </symbol>
+  </defs>
+</svg>
+
 
 <div class="wrap">
   <header>
+    <svg class="santa" viewBox="0 0 200 200" role="img" aria-label="Дядо Коледа">
+      <ellipse cx="100" cy="122" rx="46" ry="42" fill="#f6c9a8"/>
+      <path d="M50 116 Q46 176 100 194 Q154 176 150 116 Q142 142 122 140 Q100 154 78 140 Q58 142 50 116Z" fill="#fff"/>
+      <circle cx="74" cy="134" r="9" fill="#f29b9b" opacity=".55"/><circle cx="126" cy="134" r="9" fill="#f29b9b" opacity=".55"/>
+      <path d="M100 140 Q84 132 70 146 Q86 152 100 144 Q114 152 130 146 Q116 132 100 140Z" fill="#fff"/>
+      <circle cx="100" cy="130" r="9" fill="#e88f7c"/>
+      <circle cx="84" cy="114" r="5" fill="#2a2320"/><circle cx="116" cy="114" r="5" fill="#2a2320"/>
+      <circle cx="86" cy="112" r="1.6" fill="#fff"/><circle cx="118" cy="112" r="1.6" fill="#fff"/>
+      <path d="M74 103 Q84 96 93 103" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M107 103 Q116 96 126 103" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M48 88 C56 40 96 14 138 26 C164 34 178 60 172 92 L152 94 C150 74 140 60 120 58 C96 56 76 70 72 92 Z" fill="#c8293f"/>
+      <path d="M120 58 C140 60 150 74 152 94 L160 93 C158 70 146 56 124 54Z" fill="#9e1d30"/>
+      <rect x="40" y="82" width="122" height="24" rx="12" fill="#fff"/>
+      <circle cx="172" cy="96" r="14" fill="#fff"/>
+    </svg>
     <h1>Тайният <span>Дядо Коледа</span></h1>
     <p class="lede">Избери името си, после отвори един плик. Вътре е човекът, на когото правиш подарък. Всеки плик се отваря само веднъж.</p>
   </header>
@@ -298,6 +377,15 @@ function render() {
       el.type = "button"; el.className = "env"; el.dataset.n = i;
       el.setAttribute("aria-label", "Плик " + i);
       el.innerHTML = '<span class="body"></span><span class="ribbon"></span><span class="flap"></span><span class="seal"></span>';
+      const decos = ["d-snowman", "d-ginger", "d-candy", "d-ornament", "d-tree", "d-star"];
+      const ns = "http://www.w3.org/2000/svg";
+      const addDeco = (id, cls) => {
+        const svg = document.createElementNS(ns, "svg"); svg.setAttribute("class", "deco " + cls); svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("aria-hidden", "true");
+        const use = document.createElementNS(ns, "use"); use.setAttribute("href", "#" + id); svg.append(use);
+        el.querySelector(".flap").before(svg);
+      };
+      addDeco(decos[(i - 1) % decos.length], "main");
+      addDeco("d-holly", "holly");
       el.querySelector(".seal").textContent = i;
       el.addEventListener("click", () => openEnvelope(i, el));
       const after = [...grid.children].find((c) => Number(c.dataset.n) > i);
