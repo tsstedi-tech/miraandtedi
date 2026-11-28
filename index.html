@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Коледни пликове</title>
+<meta name="description" content="Тайният Дядо Коледа: избери името си и отвори един плик.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root {
+  --night: #0f1f2b;
+  --night-2: #16303f;
+  --snow: #f3f6f8;
+  --muted: #a9bfcb;
+  --berry: #b3263a;
+  --berry-dark: #7f1726;
+  --gold: #e2b04a;
+  --pine: #2f7a5a;
+  --paper: #fbf7ef;
+  --ink: #2a2320;
+  --font-display: "Lobster", Georgia, serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body {
+  background: radial-gradient(120% 80% at 50% 0%, var(--night-2), var(--night) 70%) fixed, var(--night);
+  color: var(--snow); font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+}
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.wrap {
+  position: relative; z-index: 1; max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: calc(2.5rem + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 2rem;
+}
+header { text-align: center; display: flex; flex-direction: column; gap: .4rem; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 span { color: var(--gold); }
+.lede { margin: 0 auto; color: var(--muted); max-width: 46ch; text-wrap: balance; }
+h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; font-weight: 800; }
+section { display: flex; flex-direction: column; gap: .9rem; }
+.step { display: flex; align-items: baseline; gap: .6rem; }
+.step b { font-family: var(--font-display); font-weight: 400; color: var(--gold); font-size: 1.4rem; }
+
+.names { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chip {
+  font: inherit; font-weight: 600; cursor: pointer; padding: .55rem 1.1rem; border-radius: 999px;
+  border: 1.5px solid rgba(243,246,248,.25); background: rgba(255,255,255,.04); color: var(--snow);
+  transition: background .15s, border-color .15s;
+}
+.chip:hover:not(:disabled) { border-color: var(--gold); }
+.chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.chip:disabled { cursor: not-allowed; opacity: .45; text-decoration: line-through; }
+.chip:focus-visible, .env:focus-visible, .btn:focus-visible, .link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.env { position: relative; aspect-ratio: 3 / 2; max-width: 100%; border: 0; padding: 0; cursor: pointer; background: none; perspective: 600px; transition: transform .2s; }
+.env:disabled { cursor: not-allowed; }
+.env:not(:disabled):hover { transform: translateY(-4px) rotate(-1deg); }
+.env .body { position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(160deg, var(--berry), var(--berry-dark)); box-shadow: 0 10px 24px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08); overflow: hidden; }
+.env .body::before, .env .body::after { content: ""; position: absolute; bottom: 0; width: 60%; height: 70%; background: rgba(0,0,0,.12); }
+.env .body::before { left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.env .body::after { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.env .flap { position: absolute; left: 0; right: 0; top: 0; height: 58%; background: linear-gradient(180deg, #c8344a, var(--berry)); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform .6s ease; border-radius: 8px 8px 0 0; z-index: 2; }
+.env .seal { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; z-index: 3; background: radial-gradient(circle at 35% 35%, #f3cf7a, var(--gold) 55%, #b5852b); color: var(--berry-dark); font-family: var(--font-display); font-size: 1.3rem; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.env .ribbon { position: absolute; top: 0; bottom: 0; left: 50%; width: 10px; transform: translateX(-50%); background: rgba(226,176,74,.35); z-index: 1; }
+.env.opening .flap { transform: rotateX(180deg); }
+.env.opening .seal { opacity: 0; transition: opacity .2s; }
+.env.gone { animation: vanish .5s ease forwards; }
+@keyframes vanish { to { transform: scale(.6) translateY(-20px); opacity: 0; } }
+.grid.locked .env { filter: saturate(.55) brightness(.85); }
+header { position: relative; }
+.sloth { position: absolute; top: calc(-1 * env(safe-area-inset-top, 0px) - 2.5rem + 4px); width: clamp(74px, 21vw, 130px); height: auto; transform-origin: 50% 0; animation: sway 4s ease-in-out infinite; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35)); pointer-events: none; }
+.sloth.left { left: -6px; }
+.sloth.right { right: -6px; animation-name: sway-r; animation-delay: -2s; }
+@keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes sway-r { 0%,100% { transform: scaleX(-1) rotate(-3deg); } 50% { transform: scaleX(-1) rotate(3deg); } }
+.santa { width: clamp(120px, 34vw, 170px); height: auto; margin: 0 auto -.4rem; display: block; animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-2deg); } }
+.env .deco { position: absolute; z-index: 1; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.env .deco.main { right: 4%; bottom: 4%; width: 34%; height: auto; transform: rotate(8deg); }
+.env .deco.holly { left: 3%; bottom: 3%; width: 24%; height: auto; transform: rotate(-12deg); }
+.env:not(:disabled):hover .deco.main { animation: wiggle .5s ease; }
+@keyframes wiggle { 30% { transform: rotate(-6deg) scale(1.08); } 60% { transform: rotate(12deg) scale(1.08); } }
+
+.hint { color: var(--muted); margin: 0; }
+.status { color: var(--muted); text-align: center; margin: 0; }
+.status.error { color: #ff9aa8; }
+
+.mine { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 1.2rem 1.4rem; display: flex; flex-direction: column; gap: .8rem; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.mine p { margin: 0; }
+.mine .who { font-family: var(--font-display); font-size: 1.8rem; color: var(--berry); line-height: 1.1; overflow-wrap: anywhere; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.btn { font: inherit; font-weight: 800; cursor: pointer; border-radius: 999px; padding: .55rem 1.1rem; border: 0; background: var(--pine); color: var(--snow); }
+.btn.ghost { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+.btn.danger { background: var(--berry); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.link { background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+
+.drawn-list { color: var(--muted); font-size: .95rem; margin: 0; }
+.drawn-list strong { color: var(--snow); font-weight: 600; }
+
+.overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(6,14,20,.75); backdrop-filter: blur(4px); padding: 16px; }
+.overlay[hidden] { display: none; }
+.card { background: var(--paper); color: var(--ink); border-radius: 16px; width: min(380px, 100%); padding: 2rem 1.6rem; text-align: center; display: flex; flex-direction: column; gap: .7rem; align-items: center; box-shadow: 0 30px 60px rgba(0,0,0,.5); animation: rise .6s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes rise { from { transform: translateY(40px) scale(.9); opacity: 0; } }
+.card .small { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #7a6c63; font-weight: 800; margin: 0; }
+.card .big { font-family: var(--font-display); font-size: clamp(2.2rem, 9vw, 3rem); color: var(--berry); margin: 0; line-height: 1.1; overflow-wrap: anywhere; }
+.card p { margin: 0; }
+
+.panel { border: 1px dashed rgba(243,246,248,.25); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .7rem; }
+.panel h3 { margin: 0; font-size: 1.05rem; }
+.panel label { color: var(--muted); font-size: .95rem; }
+.panel textarea, .panel input { width: 100%; font: inherit; border-radius: 10px; padding: .6rem .7rem; background: rgba(0,0,0,.25); color: var(--snow); border: 1px solid rgba(243,246,248,.2); }
+.panel textarea { min-height: 8rem; }
+.panel input { max-width: 14rem; }
+.err { color: #ff9aa8; margin: 0; }
+.ok { color: #8fd9b6; margin: 0; }
+[hidden] { display: none !important; }
+footer { text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="d-snowman" viewBox="0 0 100 100">
+      <circle cx="50" cy="30" r="21" fill="#b97a3f"/><circle cx="50" cy="67" r="29" fill="#b97a3f"/>
+      <circle cx="50" cy="30" r="17" fill="#fff"/><circle cx="50" cy="67" r="25" fill="#fff"/>
+      <path d="M33 45 Q50 52 67 45 L67 51 Q50 58 33 51 Z" fill="#d23347"/><rect x="58" y="48" width="8" height="16" rx="3" fill="#d23347"/>
+      <circle cx="43" cy="26" r="2.6" fill="#2a2320"/><circle cx="57" cy="26" r="2.6" fill="#2a2320"/>
+      <path d="M50 30 L63 33 L50 35 Z" fill="#f08a24"/>
+      <circle cx="50" cy="62" r="3" fill="#2f7a5a"/><circle cx="50" cy="72" r="3" fill="#2f7a5a"/><circle cx="50" cy="82" r="3" fill="#2f7a5a"/>
+    </symbol>
+    <symbol id="d-ginger" viewBox="0 0 100 100">
+      <g fill="#b97a3f">
+        <circle cx="50" cy="22" r="16"/><rect x="31" y="34" width="38" height="40" rx="16"/>
+        <rect x="12" y="38" width="76" height="15" rx="7.5"/>
+        <rect x="31" y="62" width="15" height="34" rx="7.5" transform="rotate(12 38 66)"/>
+        <rect x="54" y="62" width="15" height="34" rx="7.5" transform="rotate(-12 62 66)"/>
+      </g>
+      <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+        <path d="M16 41 q3 4 0 9"/><path d="M84 41 q-3 4 0 9"/><path d="M43 27 q7 6 14 0"/>
+        <path d="M30 90 q6 -3 11 1"/><path d="M59 91 q5 -4 11 -1"/>
+      </g>
+      <circle cx="44" cy="19" r="2.4" fill="#fff"/><circle cx="56" cy="19" r="2.4" fill="#fff"/>
+      <circle cx="50" cy="46" r="3" fill="#d23347"/><circle cx="50" cy="57" r="3" fill="#2f7a5a"/><circle cx="50" cy="68" r="3" fill="#d23347"/>
+    </symbol>
+    <symbol id="d-holly" viewBox="0 0 100 100">
+      <path d="M50 55 C30 30 10 40 6 30 C14 50 4 58 16 66 C26 62 34 70 50 55Z" fill="#2f7a5a"/>
+      <path d="M50 55 C70 30 90 40 94 30 C86 50 96 58 84 66 C74 62 66 70 50 55Z" fill="#3d9a70"/>
+      <circle cx="44" cy="58" r="8" fill="#d23347"/><circle cx="57" cy="58" r="8" fill="#e0465a"/><circle cx="50" cy="68" r="8" fill="#b3263a"/>
+      <circle cx="41" cy="55" r="2" fill="#fff" opacity=".7"/><circle cx="54" cy="55" r="2" fill="#fff" opacity=".7"/>
+    </symbol>
+    <symbol id="d-candy" viewBox="0 0 100 100">
+      <path d="M58 92 L58 36 Q58 12 38 12 Q20 12 20 32" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+      <path d="M58 92 L58 36 Q58 12 38 12 Q20 12 20 32" fill="none" stroke="#d23347" stroke-width="13" stroke-dasharray="7 9"/>
+      <circle cx="76" cy="74" r="13" fill="#2f7a5a"/><path d="M70 66 L82 82 M82 66 L70 82" stroke="#fff" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="d-ornament" viewBox="0 0 100 100">
+      <path d="M50 4 q-8 0 -8 8" fill="none" stroke="#e2b04a" stroke-width="3"/>
+      <rect x="40" y="14" width="20" height="12" rx="3" fill="#e2b04a"/>
+      <circle cx="50" cy="60" r="34" fill="#2f7a5a"/>
+      <path d="M17 54 Q50 66 83 54 L84 64 Q50 76 16 64 Z" fill="#e2b04a"/>
+      <circle cx="35" cy="44" r="4" fill="#fff"/><circle cx="62" cy="40" r="3" fill="#fff"/><circle cx="50" cy="82" r="3.5" fill="#fff"/>
+      <ellipse cx="38" cy="38" rx="7" ry="4" fill="#fff" opacity=".35" transform="rotate(-30 38 38)"/>
+    </symbol>
+    <symbol id="d-tree" viewBox="0 0 100 100">
+      <rect x="44" y="80" width="12" height="16" rx="2" fill="#7a4a24"/>
+      <path d="M50 10 L80 50 L66 50 L88 82 L12 82 L34 50 L20 50 Z" fill="#2f7a5a"/>
+      <path d="M50 4 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#e2b04a"/>
+      <circle cx="42" cy="42" r="3.5" fill="#d23347"/><circle cx="58" cy="58" r="3.5" fill="#e2b04a"/><circle cx="36" cy="70" r="3.5" fill="#fff"/><circle cx="66" cy="74" r="3.5" fill="#d23347"/>
+    </symbol>
+    <symbol id="d-star" viewBox="0 0 100 100">
+      <circle cx="50" cy="52" r="40" fill="#b97a3f"/>
+      <path d="M50 18 L59 41 L84 42 L64 57 L71 82 L50 67 L29 82 L36 57 L16 42 L41 41 Z" fill="#fff"/>
+      <path d="M50 30 L55 45 L70 46 L58 55 L62 70 L50 61 L38 70 L42 55 L30 46 L45 45 Z" fill="#e2b04a"/>
+    </symbol>
+    <symbol id="sloth" viewBox="0 0 120 150">
+      <path d="M0 8 Q60 2 120 10" fill="none" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round"/>
+      <path d="M92 6 C98 -2 108 0 110 6 C104 6 100 10 92 6Z M92 6 C96 14 106 16 110 12 C104 10 98 10 92 6Z" fill="#2f7a5a"/>
+      <circle cx="92" cy="8" r="3.5" fill="#d23347"/>
+      <path d="M40 84 Q30 46 32 10" fill="none" stroke="#8f6e50" stroke-width="15" stroke-linecap="round"/>
+      <path d="M80 84 Q90 46 88 10" fill="none" stroke="#8f6e50" stroke-width="15" stroke-linecap="round"/>
+      <path d="M26 6 q2 8 4 9 M32 5 q1 8 2 10 M38 6 q0 8 0 10" stroke="#3b2a1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M82 6 q0 8 0 10 M88 5 q-1 8 -2 10 M94 6 q-2 8 -4 9" stroke="#3b2a1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="44" cy="136" rx="10" ry="12" fill="#7f6046"/><ellipse cx="76" cy="136" rx="10" ry="12" fill="#7f6046"/>
+      <ellipse cx="60" cy="106" rx="34" ry="36" fill="#9c7a5b"/>
+      <ellipse cx="60" cy="112" rx="21" ry="24" fill="#b8987a"/>
+      <circle cx="60" cy="64" r="27" fill="#9c7a5b"/>
+      <ellipse cx="60" cy="68" rx="22" ry="18" fill="#efe0c8"/>
+      <ellipse cx="49" cy="65" rx="9" ry="5.5" fill="#4a3526" transform="rotate(-18 49 65)"/>
+      <ellipse cx="71" cy="65" rx="9" ry="5.5" fill="#4a3526" transform="rotate(18 71 65)"/>
+      <circle cx="50" cy="64" r="2.6" fill="#fff"/><circle cx="70" cy="64" r="2.6" fill="#fff"/>
+      <ellipse cx="60" cy="73" rx="4.5" ry="3.2" fill="#3b2a1c"/>
+      <path d="M53 78 Q60 84 67 78" fill="none" stroke="#3b2a1c" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="44" cy="75" r="4" fill="#f29b9b" opacity=".6"/><circle cx="76" cy="75" r="4" fill="#f29b9b" opacity=".6"/>
+      <path d="M30 88 Q60 100 90 88 L90 98 Q60 110 30 98Z" fill="#d23347"/>
+      <path d="M38 91 v10 M50 94 v11 M62 95 v11 M74 94 v10 M84 91 v9" stroke="#fff" stroke-width="3"/>
+      <path d="M70 100 l6 26 l10 -3 l-6 -24z" fill="#d23347"/><path d="M73 112 l9 -2 M75 120 l9 -2" stroke="#fff" stroke-width="3"/>
+      <path d="M33 52 C34 24 70 14 92 26 C106 34 108 50 104 60 L94 58 C94 46 86 40 76 40 C60 40 52 46 50 52Z" fill="#c8293f"/>
+      <rect x="30" y="46" width="58" height="13" rx="6.5" fill="#fff" transform="rotate(-6 59 52)"/>
+      <circle cx="104" cy="62" r="8" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<div class="wrap">
+  <header>
+    <svg class="sloth left" viewBox="0 0 120 150" aria-hidden="true"><use href="#sloth"/></svg>
+    <svg class="sloth right" viewBox="0 0 120 150" aria-hidden="true"><use href="#sloth"/></svg>
+    <svg class="santa" viewBox="0 0 200 200" role="img" aria-label="Дядо Коледа">
+      <ellipse cx="100" cy="122" rx="46" ry="42" fill="#f6c9a8"/>
+      <path d="M50 116 Q46 176 100 194 Q154 176 150 116 Q142 142 122 140 Q100 154 78 140 Q58 142 50 116Z" fill="#fff"/>
+      <circle cx="74" cy="134" r="9" fill="#f29b9b" opacity=".55"/><circle cx="126" cy="134" r="9" fill="#f29b9b" opacity=".55"/>
+      <path d="M100 140 Q84 132 70 146 Q86 152 100 144 Q114 152 130 146 Q116 132 100 140Z" fill="#fff"/>
+      <circle cx="100" cy="130" r="9" fill="#e88f7c"/>
+      <circle cx="84" cy="114" r="5" fill="#2a2320"/><circle cx="116" cy="114" r="5" fill="#2a2320"/>
+      <circle cx="86" cy="112" r="1.6" fill="#fff"/><circle cx="118" cy="112" r="1.6" fill="#fff"/>
+      <path d="M74 103 Q84 96 93 103" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M107 103 Q116 96 126 103" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M48 88 C56 40 96 14 138 26 C164 34 178 60 172 92 L152 94 C150 74 140 60 120 58 C96 56 76 70 72 92 Z" fill="#c8293f"/>
+      <path d="M120 58 C140 60 150 74 152 94 L160 93 C158 70 146 56 124 54Z" fill="#9e1d30"/>
+      <rect x="40" y="82" width="122" height="24" rx="12" fill="#fff"/>
+      <circle cx="172" cy="96" r="14" fill="#fff"/>
+    </svg>
+    <h1>Тайният <span>Дядо Коледа</span></h1>
+    <p class="lede">Избери името си, после отвори един плик. Вътре е човекът, на когото правиш подарък. Всеки плик се отваря само веднъж.</p>
+  </header>
+
+  <p class="status" id="status">Зареждам пликовете…</p>
+
+  <!-- first-time setup -->
+  <section class="panel" id="setup" hidden>
+    <h3>Нова игра</h3>
+    <label for="setupNames">Имена на участниците, по едно на ред. Пликовете ще са толкова, колкото са имената.</label>
+    <textarea id="setupNames">Мира
+Теди
+Ани
+Иво</textarea>
+    <label for="setupPin">Измисли ПИН код за организатора. С него после можеш да смениш имената или да започнеш отначало.</label>
+    <input id="setupPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="напр. 2512">
+    <div class="row"><button class="btn" id="setupBtn" type="button">Създай играта</button></div>
+    <p class="err" id="setupErr" hidden></p>
+  </section>
+
+  <div id="mineBox" hidden></div>
+
+  <section id="stepName" hidden>
+    <div class="step"><b>1</b><h2>Кой си ти?</h2></div>
+    <div class="names" id="names"></div>
+  </section>
+
+  <section id="stepEnv" hidden>
+    <div class="step"><b>2</b><h2>Избери плик</h2></div>
+    <p class="hint" id="envHint">Първо избери името си отгоре.</p>
+    <div class="grid locked" id="grid"></div>
+    <p class="drawn-list" id="drawnList"></p>
+  </section>
+
+  <!-- organiser -->
+  <section class="panel" id="admin" hidden>
+    <h3>Организатор</h3>
+    <label for="adminNames">Имена, по едно на ред</label>
+    <textarea id="adminNames"></textarea>
+    <label for="adminPin">ПИН код</label>
+    <input id="adminPin" type="password" inputmode="numeric" autocomplete="current-password">
+    <div class="row">
+      <button class="btn danger" id="resetBtn" type="button">Започни нова игра с тези имена</button>
+      <button class="btn ghost" id="adminClose" type="button">Затвори</button>
+    </div>
+    <p class="hint">Всички изтеглени имена ще се изтрият и всички пликове ще се върнат.</p>
+    <p class="err" id="adminErr" hidden></p>
+    <p class="ok" id="adminOk" hidden></p>
+  </section>
+
+  <footer id="footer" hidden><button class="link" id="adminOpen" type="button">Организатор</button></footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="revealName">
+    <p class="small">Ти правиш подарък на</p>
+    <p class="big" id="revealName"></p>
+    <p>Пази го в тайна! 🤫</p>
+    <button class="btn" id="closeReveal" type="button">Разбрах</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, onSnapshot, runTransaction, FieldPath } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDVuuxXoujZkw_V46P-vJG9F-eM2wbcqeI",
+  authDomain: "miraandtedi.firebaseapp.com",
+  projectId: "miraandtedi",
+  storageBucket: "miraandtedi.firebasestorage.app",
+  messagingSenderId: "194551890314",
+  appId: "1:194551890314:web:81d4fb1619927631494873"
+};
+
+const app = initializeApp(firebaseConfig);
+const fs = getFirestore(app);
+const gameRef = doc(fs, "games", "main");
+
+const $ = (id) => document.getElementById(id);
+const statusEl = $("status");
+let state = null;     // {participants, draws, round, pinHash}
+let loaded = false;
+let me = null;
+let busy = false;
+
+// ---- per-device memory ----
+const LS = "santa-me";
+const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch { return null; } };
+const saveLocal = (v) => { try { localStorage.setItem(LS, JSON.stringify(v)); } catch {} };
+
+async function hash(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("santa:" + text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const parseNames = (s) => [...new Set(s.split("\n").map((x) => x.trim()).filter(Boolean))];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function showStatus(text, isError) {
+  statusEl.hidden = false; statusEl.textContent = text;
+  statusEl.classList.toggle("error", !!isError);
+}
+
+// ---- render ----
+function render() {
+  if (!loaded) return;
+  const valid = state && Array.isArray(state.participants) && state.participants.length >= 2;
+  $("setup").hidden = valid;
+  $("footer").hidden = !valid;
+  if (!valid) {
+    $("stepName").hidden = $("stepEnv").hidden = $("mineBox").hidden = true;
+    statusEl.hidden = true;
+    return;
+  }
+  if (!statusEl.classList.contains("error")) statusEl.hidden = true;
+
+  const draws = state.draws || {};
+  const names = state.participants;
+  const opened = new Set(Object.values(draws).map((d) => d.envelope));
+
+  const local = loadLocal();
+  const mine = local && local.round === state.round && draws[local.name] ? local : null;
+
+  // my result
+  const box = $("mineBox"); box.innerHTML = "";
+  box.hidden = !mine;
+  if (mine) {
+    const div = document.createElement("div"); div.className = "mine";
+    const p1 = document.createElement("p"); p1.textContent = mine.name + ", ти правиш подарък на:";
+    const p2 = document.createElement("p"); p2.className = "who"; p2.textContent = "• • •";
+    const show = document.createElement("button"); show.className = "btn ghost"; show.type = "button"; show.textContent = "Покажи";
+    show.addEventListener("click", () => {
+      const hidden = p2.textContent === "• • •";
+      p2.textContent = hidden ? draws[mine.name].gets : "• • •";
+      show.textContent = hidden ? "Скрий" : "Покажи";
+    });
+    const other = document.createElement("button"); other.className = "btn"; other.type = "button";
+    other.textContent = "Друг човек ще тегли от този телефон";
+    other.addEventListener("click", () => { saveLocal(null); me = null; render(); });
+    const row = document.createElement("div"); row.className = "row"; row.append(show, other);
+    div.append(p1, p2, row); box.append(div);
+  }
+
+  // names
+  $("stepName").hidden = !!mine;
+  if (me && (draws[me] || !names.includes(me))) me = null;
+  const namesEl = $("names"); namesEl.innerHTML = "";
+  for (const n of names) {
+    const c = document.createElement("button");
+    c.type = "button"; c.className = "chip"; c.textContent = n;
+    c.disabled = !!draws[n];
+    if (draws[n]) c.title = "Вече е теглил";
+    c.setAttribute("aria-pressed", String(me === n));
+    c.addEventListener("click", () => { me = me === n ? null : n; render(); });
+    namesEl.append(c);
+  }
+
+  // envelopes
+  $("stepEnv").hidden = false;
+  const grid = $("grid");
+  const existing = new Map([...grid.children].map((el) => [Number(el.dataset.n), el]));
+  for (let i = 1; i <= names.length; i++) {
+    let el = existing.get(i);
+    if (opened.has(i)) {
+      if (el && !el.classList.contains("opening") && !el.classList.contains("gone")) {
+        el.classList.add("gone"); el.disabled = true;
+        setTimeout(() => el.remove(), 520);
+      }
+      continue;
+    }
+    if (!el) {
+      el = document.createElement("button");
+      el.type = "button"; el.className = "env"; el.dataset.n = i;
+      el.setAttribute("aria-label", "Плик " + i);
+      el.innerHTML = '<span class="body"></span><span class="ribbon"></span><span class="flap"></span><span class="seal"></span>';
+      const decos = ["d-snowman", "d-ginger", "d-candy", "d-ornament", "d-tree", "d-star"];
+      const ns = "http://www.w3.org/2000/svg";
+      const addDeco = (id, cls) => {
+        const svg = document.createElementNS(ns, "svg"); svg.setAttribute("class", "deco " + cls); svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("aria-hidden", "true");
+        const use = document.createElementNS(ns, "use"); use.setAttribute("href", "#" + id); svg.append(use);
+        el.querySelector(".flap").before(svg);
+      };
+      addDeco(decos[(i - 1) % decos.length], "main");
+      addDeco("d-holly", "holly");
+      el.querySelector(".seal").textContent = i;
+      el.addEventListener("click", () => openEnvelope(i, el));
+      const after = [...grid.children].find((c) => Number(c.dataset.n) > i);
+      grid.insertBefore(el, after || null);
+    }
+    el.disabled = !me || busy || !!mine;
+  }
+  [...grid.children].forEach((c) => { if (Number(c.dataset.n) > names.length) c.remove(); });
+  grid.classList.toggle("locked", !me || !!mine);
+
+  const allDone = opened.size >= names.length;
+  $("envHint").textContent = allDone ? "Всички пликове са отворени. Весела Коледа! 🎄"
+    : mine ? "Ти вече изтегли. Останалите пликове са за другите."
+    : me ? "Здравей, " + me + "! Натисни един плик."
+    : "Първо избери името си отгоре.";
+
+  const who = names.filter((n) => draws[n]);
+  const dl = $("drawnList"); dl.innerHTML = "";
+  if (who.length) {
+    dl.append("Вече изтеглиха (" + who.length + "/" + names.length + "): ");
+    const s = document.createElement("strong"); s.textContent = who.join(", "); dl.append(s);
+  }
+}
+
+// ---- drawing ----
+function pick(names, draws, drawer) {
+  const received = new Set(Object.values(draws).map((d) => d.gets));
+  const pool = names.filter((n) => !received.has(n));
+  const othersLeft = names.filter((n) => !draws[n] && n !== drawer);
+  let options = pool.filter((n) => n !== drawer);
+  // never leave the last person with only their own name
+  if (othersLeft.length === 1 && options.includes(othersLeft[0])) options = [othersLeft[0]];
+  if (!options.length) return null;
+  return options[Math.floor(Math.random() * options.length)];
+}
+
+class UserError extends Error {}
+
+async function openEnvelope(n, el) {
+  if (!me || busy) return;
+  busy = true; render();
+  const name = me;
+  try {
+    const result = await runTransaction(fs, async (tx) => {
+      const snap = await tx.get(gameRef);
+      if (!snap.exists()) throw new UserError("Играта не е намерена.");
+      const s = snap.data();
+      const draws = s.draws || {};
+      if (draws[name]) throw new UserError(name + " вече е теглил.");
+      if (Object.values(draws).some((d) => d.envelope === n)) throw new UserError("Този плик току-що беше отворен. Избери друг.");
+      const gets = pick(s.participants, draws, name);
+      if (!gets) throw new UserError("Няма подходящо име за теглене.");
+      tx.update(gameRef, new FieldPath("draws", name), { envelope: n, gets, at: new Date().toISOString() });
+      return { gets, round: s.round };
+    });
+    saveLocal({ round: result.round, name });
+    el.classList.add("opening");
+    await sleep(650);
+    $("revealName").textContent = result.gets;
+    $("overlay").hidden = false;
+    $("closeReveal").focus();
+    el.classList.add("gone");
+    setTimeout(() => el.remove(), 520);
+    me = null;
+  } catch (e) {
+    showStatus(e instanceof UserError ? e.message : "Не успях да отворя плика. Провери интернета и опитай пак.", true);
+    setTimeout(() => { statusEl.classList.remove("error"); render(); }, 4000);
+  } finally {
+    busy = false; render();
+  }
+}
+$("closeReveal").addEventListener("click", () => { $("overlay").hidden = true; });
+
+// ---- setup ----
+$("setupBtn").addEventListener("click", async () => {
+  const err = $("setupErr"); err.hidden = true;
+  const names = parseNames($("setupNames").value);
+  const pin = $("setupPin").value.trim();
+  if (names.length < 2) { err.textContent = "Нужни са поне 2 имена."; err.hidden = false; return; }
+  if (pin.length < 4) { err.textContent = "ПИН кодът трябва да е поне 4 знака."; err.hidden = false; return; }
+  $("setupBtn").disabled = true;
+  try {
+    const pinHash = await hash(pin);
+    await runTransaction(fs, async (tx) => {
+      const snap = await tx.get(gameRef);
+      if (snap.exists() && (snap.data().participants || []).length >= 2) throw new UserError("Някой вече създаде играта.");
+      tx.set(gameRef, { participants: names, draws: {}, round: Date.now().toString(36), pinHash });
+    });
+  } catch (e) {
+    err.textContent = e instanceof UserError ? e.message : "Не успях да създам играта. Провери интернета и опитай пак.";
+    err.hidden = false;
+  } finally { $("setupBtn").disabled = false; }
+});
+
+// ---- organiser ----
+$("adminOpen").addEventListener("click", () => {
+  $("admin").hidden = false;
+  $("adminNames").value = (state?.participants || []).join("\n");
+  $("adminErr").hidden = $("adminOk").hidden = true;
+  $("admin").scrollIntoView({ behavior: "smooth" });
+});
+$("adminClose").addEventListener("click", () => { $("admin").hidden = true; $("adminPin").value = ""; });
+$("resetBtn").addEventListener("click", async () => {
+  const err = $("adminErr"), ok = $("adminOk"); err.hidden = ok.hidden = true;
+  const names = parseNames($("adminNames").value);
+  if (names.length < 2) { err.textContent = "Нужни са поне 2 имена."; err.hidden = false; return; }
+  $("resetBtn").disabled = true;
+  try {
+    const pinHash = await hash($("adminPin").value.trim());
+    await runTransaction(fs, async (tx) => {
+      const snap = await tx.get(gameRef);
+      if (snap.exists() && snap.data().pinHash && snap.data().pinHash !== pinHash) throw new UserError("Грешен ПИН код.");
+      tx.set(gameRef, { participants: names, draws: {}, round: Date.now().toString(36), pinHash: snap.data()?.pinHash || pinHash });
+    });
+    $("grid").innerHTML = "";
+    saveLocal(null);
+    ok.textContent = "Готово! Започна нова игра с " + names.length + " плика."; ok.hidden = false;
+    $("adminPin").value = "";
+  } catch (e) {
+    err.textContent = e instanceof UserError ? e.message : "Не успях да запазя. Провери интернета и опитай пак.";
+    err.hidden = false;
+  } finally { $("resetBtn").disabled = false; }
+});
+
+// ---- live data ----
+const loadTimer = setTimeout(() => { if (!loaded) showStatus("Пликовете не се зареждат. Провери интернета.", true); }, 10000);
+onSnapshot(gameRef, (snap) => {
+  clearTimeout(loadTimer);
+  loaded = true;
+  statusEl.classList.remove("error");
+  state = snap.exists() ? snap.data() : null;
+  render();
+}, (e) => {
+  clearTimeout(loadTimer);
+  showStatus("Няма връзка с играта (" + (e.code || "грешка") + "). Провери правилата във Firebase.", true);
+});
+
+// ---- snow ----
+const cv = $("snow"), ctx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let flakes = [];
+function size() {
+  const d = devicePixelRatio || 1;
+  cv.width = innerWidth * d; cv.height = innerHeight * d;
+  flakes = Array.from({ length: Math.min(90, Math.floor(innerWidth / 12)) }, () => ({
+    x: Math.random() * cv.width, y: Math.random() * cv.height,
+    r: (Math.random() * 2 + .8) * d, s: (Math.random() * .6 + .3) * d, p: Math.random() * 6.28,
+  }));
+}
+function tick() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "rgba(255,255,255,.7)";
+  for (const f of flakes) {
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    if (!reduce) { f.y += f.s; f.p += .01; f.x += Math.sin(f.p) * .4; if (f.y > cv.height) { f.y = -5; f.x = Math.random() * cv.width; } }
+  }
+  if (!reduce) requestAnimationFrame(tick);
+}
+addEventListener("resize", () => { size(); if (reduce) tick(); });
+size(); tick();
+</script>
+</body>
+</html>
