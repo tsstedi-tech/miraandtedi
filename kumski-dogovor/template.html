@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кумски договор · Теодор и Мира · Костадин и Стефани</title>
+<style>
+/*FONTS*/
+
+:root{
+  --gold:#b8913a; --gold-dark:#8a6a22; --blue:#8ec5e0; --blue-dark:#4f8fb0;
+  --green:#86b38f; --green-dark:#4f7d5a; --ink:#2f3a3c; --paper:#fffdf8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#e9efec;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+
+.toolbar{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:12px;padding:12px;
+  background:rgba(255,253,248,.92);border-bottom:1px solid #d9cfae;backdrop-filter:blur(4px)}
+.toolbar button{font:600 17px 'Cormorant Garamond',serif;padding:8px 22px;border-radius:30px;cursor:pointer;
+  border:1.5px solid var(--gold);background:linear-gradient(#fff8e4,#f3e2b0);color:var(--gold-dark)}
+.toolbar span{align-self:center;font-size:15px;color:#6b6b6b;font-style:italic}
+
+.page{position:relative;width:210mm;height:297mm;margin:10mm auto;background:var(--paper);overflow:hidden;
+  box-shadow:0 6px 30px rgba(0,0,0,.12);page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+@media print{
+  body{background:none}
+  .toolbar{display:none}
+  .page{margin:0;box-shadow:none}
+}
+
+/* frame */
+.frame{position:absolute;inset:9mm;border:1.6pt solid var(--gold)}
+.frame::before{content:"";position:absolute;inset:2.2mm;border:.6pt solid var(--gold)}
+.frame::after{content:"";position:absolute;inset:4.2mm;border:.8pt dashed var(--blue)}
+.corner{position:absolute;width:52mm;height:52mm}
+.corner.tl{top:4mm;left:4mm}
+.corner.tr{top:4mm;right:4mm;transform:scaleX(-1)}
+.corner.bl{bottom:4mm;left:4mm;transform:scaleY(-1)}
+.corner.br{bottom:4mm;right:4mm;transform:scale(-1,-1)}
+
+.content{position:absolute;inset:21mm 24mm 19mm;display:flex;flex-direction:column}
+
+/* typography */
+.kicker{text-align:center;letter-spacing:.32em;text-transform:uppercase;font-size:10.5pt;color:var(--green-dark);font-weight:600}
+h1{font-family:'Great Vibes',cursive;font-weight:400;text-align:center;font-size:46pt;line-height:1;margin:2mm 0 0;
+  background:linear-gradient(100deg,#a67c2c 0%,#e8c874 35%,#b8913a 55%,#f0d488 75%,#9c7428 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{text-align:center;font-style:italic;font-size:13pt;margin-top:1mm;color:#55605f}
+.regno{text-align:center;font-size:10pt;letter-spacing:.12em;color:var(--blue-dark);margin-top:1.5mm}
+.divider{display:block;margin:2.2mm auto 2.2mm;width:80mm;height:9mm}
+
+p{margin:0 0 1.6mm;font-size:11.8pt;line-height:1.32;text-align:justify;hyphens:auto}
+.lead{font-size:12pt}
+.party{display:flex;gap:4mm;align-items:baseline;margin:1.6mm 0}
+.party .role{flex:0 0 37mm;font-weight:700;color:var(--green-dark);letter-spacing:.06em;font-size:10.6pt;text-transform:uppercase}
+.party .who{flex:1;font-size:11.8pt;line-height:1.32}
+.names{font-family:'Marck Script',cursive;font-size:17pt;color:var(--blue-dark);line-height:1}
+
+h2{font-size:13.4pt;margin:2.6mm 0 1.2mm;font-weight:700;color:var(--gold-dark);display:flex;align-items:center;gap:2.5mm}
+h2 .num{font-family:'Great Vibes',cursive;font-weight:400;font-size:19pt;color:var(--green-dark);line-height:.8}
+h2::after{content:"";flex:1;height:.6pt;background:linear-gradient(90deg,var(--gold),transparent)}
+
+ul{margin:0 0 1mm;padding:0;list-style:none}
+li{position:relative;padding-left:6mm;margin:0 0 .9mm;font-size:11.6pt;line-height:1.3;text-align:justify}
+li::before{content:"";position:absolute;left:1mm;top:2.2mm;width:2.2mm;height:2.2mm;transform:rotate(45deg);
+  background:var(--blue);border:.5pt solid var(--blue-dark)}
+li:nth-child(3n+2)::before{background:var(--green);border-color:var(--green-dark)}
+li:nth-child(3n)::before{background:#ecd28c;border-color:var(--gold-dark)}
+
+.dates{display:flex;gap:5mm;margin:1.6mm 0 2mm}
+.date{flex:1;text-align:center;border:1pt solid var(--gold);border-radius:3mm;padding:2.2mm 2mm 2mm;position:relative;
+  background:linear-gradient(#ffffff,#f6fbf7)}
+.date.b{background:linear-gradient(#ffffff,#f2f8fc)}
+.date .d-label{font-size:9.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--green-dark);font-weight:700}
+.date .d-val{font-family:'Great Vibes',cursive;font-size:25pt;color:var(--gold-dark);line-height:1.1}
+.date .d-note{font-size:10.6pt;font-style:italic;color:#5d6766}
+
+.note{font-style:italic;font-size:11pt;color:#5d6766;text-align:center;margin-top:1mm}
+
+.choice{display:flex;justify-content:center;gap:7mm;margin:1.6mm 0 0;font-size:11.8pt}
+.choice span::before{content:"";display:inline-block;width:3.4mm;height:3.4mm;border:1pt solid var(--gold-dark);
+  margin-right:1.6mm;vertical-align:-.4mm;border-radius:.6mm;background:#fff}
+
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:0 46mm;margin-top:auto;position:relative}
+.signs h3{grid-column:span 1;text-align:center;font-size:10.5pt;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--green-dark);margin:0 0 1mm}
+.sig{margin-top:8mm;border-top:.8pt solid var(--ink);text-align:center;padding-top:1mm}
+.sig .names{font-size:15pt}
+.sig small{display:block;font-size:9.5pt;font-style:italic;color:#6b7473}
+
+.place-date{display:flex;justify-content:space-between;font-size:11.5pt;margin:4mm 0 3mm}
+.blank{display:inline-block;min-width:40mm;border-bottom:.8pt dotted var(--ink)}
+
+.seal{position:absolute;left:50%;bottom:24mm;width:34mm;height:34mm;margin-left:-17mm;transform:rotate(-10deg)}
+</style>
+</head>
+<body>
+
+<!-- shared ornaments -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9c7428"/><stop offset=".35" stop-color="#e9c977"/>
+      <stop offset=".6" stop-color="#b8913a"/><stop offset="1" stop-color="#f1d58b"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5f9169"/><stop offset="1" stop-color="#a9cfae"/>
+    </linearGradient>
+    <radialGradient id="petal" cx=".5" cy=".7" r=".7">
+      <stop offset="0" stop-color="#d9eef8"/><stop offset="1" stop-color="#7fb9d6"/>
+    </radialGradient>
+
+    <path id="lf" d="M0,0 C5,-6.5 15,-7 22,0 C15,7 5,6.5 0,0Z"/>
+    <g id="flower">
+      <g fill="url(#petal)" stroke="#5b9cbd" stroke-width=".5">
+        <ellipse cx="0" cy="-6" rx="3.6" ry="5.6"/>
+        <ellipse cx="0" cy="-6" rx="3.6" ry="5.6" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-6" rx="3.6" ry="5.6" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-6" rx="3.6" ry="5.6" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-6" rx="3.6" ry="5.6" transform="rotate(288)"/>
+      </g>
+      <circle r="2.8" fill="url(#gold)" stroke="#8a6a22" stroke-width=".4"/>
+    </g>
+
+    <g id="arm">
+      <path d="M34,34 C62,14 92,40 124,24 S168,10 196,18" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M44,30 C70,22 84,34 104,30" fill="none" stroke="url(#gold)" stroke-width="1" stroke-linecap="round"/>
+      <path d="M124,24 c10,-10 24,-6 22,4 c-2,8 -12,6 -11,0" fill="none" stroke="url(#gold)" stroke-width="1.3" stroke-linecap="round"/>
+      <g fill="url(#leaf)" stroke="#4f7d5a" stroke-width=".5">
+        <use href="#lf" transform="translate(58,22) rotate(-35)"/>
+        <use href="#lf" transform="translate(74,30) rotate(28)"/>
+        <use href="#lf" transform="translate(96,32) rotate(-50) scale(.85)"/>
+        <use href="#lf" transform="translate(110,28) rotate(35) scale(.8)"/>
+        <use href="#lf" transform="translate(152,16) rotate(-25) scale(.7)"/>
+        <use href="#lf" transform="translate(166,15) rotate(25) scale(.65)"/>
+      </g>
+      <use href="#flower" transform="translate(140,22) scale(.75)"/>
+      <g fill="url(#gold)">
+        <circle cx="184" cy="16" r="1.8"/><circle cx="192" cy="19" r="1.2"/><circle cx="88" cy="40" r="1.4"/>
+      </g>
+      <g fill="#8ec5e0"><circle cx="66" cy="12" r="2"/><circle cx="102" cy="18" r="1.5"/></g>
+    </g>
+
+    <symbol id="corner" viewBox="0 0 200 200">
+      <use href="#arm"/>
+      <use href="#arm" transform="matrix(0 1 1 0 0 0)"/>
+      <path d="M18,18 L34,34" stroke="url(#gold)" stroke-width="1.4"/>
+      <circle cx="34" cy="34" r="17" fill="none" stroke="url(#gold)" stroke-width="1.2"/>
+      <g fill="url(#leaf)" stroke="#4f7d5a" stroke-width=".5">
+        <use href="#lf" transform="translate(34,34) rotate(-10) scale(1.1)"/>
+        <use href="#lf" transform="translate(34,34) rotate(100) scale(1.1)"/>
+      </g>
+      <use href="#flower" transform="translate(34,34) scale(1.35)"/>
+    </symbol>
+
+    <symbol id="div" viewBox="0 0 300 34">
+      <path d="M10,17 C60,17 80,6 120,14 M290,17 C240,17 220,6 180,14" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M30,20 C70,24 90,26 122,20 M270,20 C230,24 210,26 178,20" fill="none" stroke="url(#gold)" stroke-width=".8" stroke-linecap="round"/>
+      <g fill="url(#leaf)" stroke="#4f7d5a" stroke-width=".5">
+        <use href="#lf" transform="translate(126,17) rotate(200) scale(.9)"/>
+        <use href="#lf" transform="translate(126,17) rotate(160) scale(.9)"/>
+        <use href="#lf" transform="translate(174,17) rotate(-20) scale(.9)"/>
+        <use href="#lf" transform="translate(174,17) rotate(20) scale(.9)"/>
+      </g>
+      <use href="#flower" transform="translate(150,17) scale(1.25)"/>
+      <use href="#flower" transform="translate(84,11) scale(.5)"/>
+      <use href="#flower" transform="translate(216,11) scale(.5)"/>
+      <g fill="url(#gold)"><circle cx="6" cy="17" r="2"/><circle cx="294" cy="17" r="2"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="toolbar">
+  <button onclick="window.print()">🖨 Принтирай</button>
+  <span>Съвет: при печат изберете „A4“, без полета и с включени „Фонови графики“.</span>
+</div>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#corner"/></svg>
+  <svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg>
+  <svg class="corner br"><use href="#corner"/></svg>
+
+  <div class="content">
+    <div class="kicker">Строго сериозен · Абсолютно задължителен</div>
+    <h1>Кумски договор</h1>
+    <div class="subtitle">за наем на кумове с включена опция „Пожизнено ползване“</div>
+    <div class="regno">№ 27 / 10 / 2027 · ЕКЗЕМПЛЯР ЗА ЛЮБИМИТЕ КУМОВЕ</div>
+    <svg class="divider"><use href="#div"/></svg>
+
+    <p class="lead">Днес, долуподписаните страни, в пълно съзнание, добро здраве и леко замаяни от любов, се споразумяха за следното:</p>
+
+    <div class="party">
+      <div class="role">Наематели</div>
+      <div class="who"><span class="names">Теодор и Мира</span>, наричани по-долу <b>„Младите“</b> – лица в състояние на тежка и нелечима влюбеност, които вече са си избрали един друг, а сега избират и <i>вас</i>.</div>
+    </div>
+    <div class="party">
+      <div class="role">Наемодатели</div>
+      <div class="who"><span class="names">Костадин и Стефани</span>, наричани по-долу <b>„Кумовете“</b> – лица с доказано чувство за хумор, железни нерви, топли сърца и поне един официален тоалет.</div>
+    </div>
+
+    <h2><span class="num">I.</span> Предмет на договора</h2>
+    <p>Младите наемат Кумовете за срок от <b>2 (два) дни</b>, разпределени стратегически, за да не се уморят:</p>
+    <div class="dates">
+      <div class="date">
+        <div class="d-label">Ден първи · Годеж</div>
+        <div class="d-val">27.10.2027</div>
+        <div class="d-note">в залата · „Да“ – версия демо</div>
+      </div>
+      <div class="date b">
+        <div class="d-label">Ден втори · Сватба</div>
+        <div class="d-val">2028</div>
+        <div class="d-note">точната дата се пази по-строго от рецептата на баба</div>
+      </div>
+    </div>
+    <p>Въпреки че наемът е за два дни, <b>кумството е пожизнено</b> и не подлежи на връщане, замяна, рекламация или „абе, нека да си помислим“.</p>
+
+    <h2><span class="num">II.</span> Задължения на Кумовете</h2>
+    <ul>
+      <li>Да се явят навреме. Кумовете не закъсняват – кумовете пристигат точно когато е нужно (и малко преди музиката).</li>
+      <li>Кумът да разполага с достатъчно дребни монети за хвърляне над главите на Младите и с достатъчно едри – за музиката.</li>
+      <li>Кумата да носи в чантичката си спасителен комплект: кърпички, игла с конец, пудра, лепенки за мазоли, фиба и резервно търпение.</li>
+      <li>Да държат свещите изправени, сълзите – под контрол, а усмивките – широки поне 2 (два) зъба във всяка посока.</li>
+      <li>Да въртят хорото до последния оцелял и да не допуснат празен дансинг, докато има музика.</li>
+      <li>Да пазят всички тайни на Младите – включително кой кого е харесал пръв (Мира твърди едно, Теодор – друго).</li>
+      <li>Да подкрепят Младите и след сватбата: при кръщенета, ремонти, местене на гардероби и избор на диван.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#corner"/></svg>
+  <svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg>
+  <svg class="corner br"><use href="#corner"/></svg>
+
+  <div class="content">
+    <h2 style="margin-top:0"><span class="num">III.</span> Задължения на Младите</h2>
+    <ul>
+      <li>Да осигурят храна, напитки и музика в количества, достатъчни за умерено (и неумерено) преяждане.</li>
+      <li>Да целуват ръка на Кумовете с подобаващо уважение – и да не се оплакват, ако е след скара.</li>
+      <li>Да предоставят на Кумовете с предимство кръщаването на бъдещите си наследници (пакетът „Кръщене“ е включен безплатно).</li>
+      <li>Да не обявяват точната дата на сватбата чак в последния момент. Обещаваме. Почти.</li>
+    </ul>
+
+    <h2><span class="num">IV.</span> Възнаграждение</h2>
+    <p>За положения труд Кумовете получават: безгранична обич, почетно място на масата, неограничен достъп до салатата, правото завинаги да казват <i>„Ние ги оженихме!“</i>, както и пожизнено право на мнение по всеки семеен въпрос <span style="white-space:nowrap">(което Младите</span> не са длъжни да изпълняват).</p>
+
+    <h2><span class="num">V.</span> Форсмажор</h2>
+    <p>За уважителна причина <b>не</b> се считат: махмурлук, футболен мач, „нямам какво да облека“, „колата не запали“ и „забравих“. Уважителни причини няма. Проверено е.</p>
+
+    <h2><span class="num">VI.</span> Неустойки</h2>
+    <p>При неизпълнение Кумовете дължат една тава домашна баница, публично изпълнение на песен по избор на Младите и още едно кумство – по преценка на съда (вж. чл. VIII).</p>
+
+    <h2><span class="num">VII.</span> Срок</h2>
+    <p>Договорът влиза в сила от момента на подписването и изтича… никога. Опитите за прекратяване се наказват с допълнителна порция любов.</p>
+
+    <h2><span class="num">VIII.</span> Заключителни разпоредби</h2>
+    <p>Всички спорове се решават на маса, с ракия и шопска салата, а при непостигане на съгласие – окончателно и безобжалваемо от бабите. Договорът е съставен в два еднообразни екземпляра – по един за всяка страна.</p>
+
+    <svg class="divider" style="margin:2mm auto 1mm"><use href="#div"/></svg>
+    <p style="text-align:center;margin-bottom:0">С настоящото Кумовете заявяват, че (моля, отбележете):</p>
+    <div class="choice"><span>Приемаме с радост</span><span>Приемаме с огромна радост</span><span>Имахме ли избор?</span></div>
+
+    <div class="place-date"><span>Гр. <span class="blank"></span></span><span>Дата: <span class="blank"></span></span></div>
+
+    <div class="signs">
+      <h3>Младите</h3><h3>Кумовете</h3>
+      <div class="sig"><span class="names">Теодор</span><small>подпис</small></div>
+      <div class="sig"><span class="names">Костадин</span><small>подпис</small></div>
+      <div class="sig"><span class="names">Мира</span><small>подпис</small></div>
+      <div class="sig"><span class="names">Стефани</span><small>подпис</small></div>
+    </div>
+  </div>
+
+  <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><path id="sealpath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+    <circle cx="60" cy="60" r="57" fill="#fbf3dc" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="60" cy="60" r="51" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="2 2.5"/>
+    <circle cx="60" cy="60" r="34" fill="none" stroke="url(#gold)" stroke-width="1"/>
+    <text font-family="Cormorant Garamond" font-weight="700" font-size="8.6" letter-spacing="1.1" fill="#8a6a22">
+      <textPath href="#sealpath" startOffset="0">ОДОБРЕНО С ЛЮБОВ ✦ ПОДПЕЧАТАНО С ЦЕЛУВКА ✦</textPath>
+    </text>
+    <text x="60" y="68" text-anchor="middle" font-family="Great Vibes" font-size="27" fill="#4f8fb0">Т&amp;М</text>
+    <g fill="url(#leaf)" stroke="#4f7d5a" stroke-width=".4">
+      <use href="#lf" transform="translate(60,84) rotate(160) scale(.6)"/>
+      <use href="#lf" transform="translate(60,84) rotate(20) scale(.6)"/>
+    </g>
+  </svg>
+</section>
+
+</body>
+</html>
