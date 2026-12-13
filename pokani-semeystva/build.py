@@ -33,8 +33,8 @@ def card(family):
         <div class="d-label">Граждански брак</div>
         <div class="d-val">27.02.2027</div>
         <div class="d-note">подписваме официално</div>
-        <div class="fill">час <i></i></div>
-        <div class="fill">място <i></i></div>
+        <div class="when">от 13:00 ч.</div>
+        <div class="where">Обредна зала „Традиция“<br>гр. София</div>
       </div>
       <div class="day b">
         <div class="d-label">Сватба</div>
