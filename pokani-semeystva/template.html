@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+/*FONTS*/
+:root{--gold:#b8913a;--gold-dark:#8a6a22;--blue:#8ec5e0;--blue-dark:#4f8fb0;--green:#86b38f;--green-dark:#4f7d5a;--ink:#2f3a3c;--paper:#fffdf8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#e9efec;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:{{PAGE}};margin:0}
+.sheet{display:flex;margin:10mm auto;width:max-content;break-after:page;page-break-after:always}
+.sheet:last-child{break-after:auto;page-break-after:auto}
+.sheet.a4{width:297mm;height:210mm;background:var(--paper);box-shadow:0 6px 30px rgba(0,0,0,.12)}
+.sheet.a4 .card{box-shadow:none}
+.sheet.a4 .card + .card{border-left:.4pt dashed #c8c8c8}
+@media print{body{background:none}.sheet{margin:0}.sheet.a4{box-shadow:none}.card{box-shadow:none!important}}
+
+.card{position:relative;width:148mm;height:210mm;background:var(--paper);overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.12)}
+.frame{position:absolute;inset:6.5mm;border:1.4pt solid var(--gold)}
+.frame::before{content:"";position:absolute;inset:1.8mm;border:.5pt solid var(--gold)}
+.frame::after{content:"";position:absolute;inset:3.4mm;border:.7pt dashed var(--blue)}
+.corner{position:absolute;width:38mm;height:38mm}
+.corner.tl{top:2.5mm;left:2.5mm}.corner.tr{top:2.5mm;right:2.5mm;transform:scaleX(-1)}
+.corner.bl{bottom:2.5mm;left:2.5mm;transform:scaleY(-1)}.corner.br{bottom:2.5mm;right:2.5mm;transform:scale(-1,-1)}
+
+.content{position:absolute;inset:18mm 15mm 16mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{letter-spacing:.3em;text-transform:uppercase;font-size:9pt;color:var(--green-dark);font-weight:700;margin-top:1mm}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:58pt;line-height:1.05;margin:2mm 0 0;
+  background:linear-gradient(100deg,#a67c2c 0%,#e8c874 35%,#b8913a 55%,#f0d488 75%,#9c7428 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;padding:0 3mm}
+.divider{display:block;width:66mm;height:8mm;margin:2mm auto 5mm}
+p{margin:0 0 3mm;font-size:12.6pt;line-height:1.4}
+.intro{font-style:italic;font-size:12.8pt}
+.names{font-family:'Marck Script',cursive;color:var(--blue-dark);font-size:15pt;line-height:1}
+
+.days{display:flex;gap:4mm;width:100%;margin:4mm 0 6mm}
+.day{flex:1;border:1pt solid var(--gold);border-radius:3mm;padding:3.5mm 2.5mm 3mm;background:linear-gradient(#ffffff,#f4faf5)}
+.day.b{background:linear-gradient(#ffffff,#f1f8fc)}
+.d-label{font-size:8.6pt;letter-spacing:.2em;text-transform:uppercase;color:var(--green-dark);font-weight:700}
+.d-val{font-family:'Great Vibes',cursive;font-size:28pt;color:var(--gold-dark);line-height:1.15}
+.d-note{font-size:10.8pt;font-style:italic;color:#5d6766;line-height:1.25}
+.fill{display:flex;align-items:baseline;gap:1.5mm;font-size:10.8pt;margin-top:2.6mm;text-align:left}
+.fill i{flex:1;border-bottom:.7pt dotted var(--ink);height:3.6mm}
+
+.closing{font-size:12.4pt}
+.sign{margin-top:auto;display:flex;align-items:center;gap:4mm}
+.sign .txt{text-align:center}
+.sign small{display:block;font-style:italic;font-size:10.5pt;color:#5d6766}
+.sign .names{font-size:21pt}
+.seal{width:20mm;height:20mm;transform:rotate(-10deg);flex:none}
+</style>
+</head>
+<body>
+<!--DEFS-->
+{{BODY}}
+</body>
+</html>

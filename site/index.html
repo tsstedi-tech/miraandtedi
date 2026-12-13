@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мира и Теодор · сватбени материали</title>
-<meta name="claude:search" content="Сборна страница със сватбени материали за печат: кумски договор и следващи покани. Всеки материал има преглед на страниците и бутон за сваляне като PDF. Светла хартиена страница със златни, светлосини и зелени орнаменти и калиграфско заглавие.">
+<meta name="claude:search" content="Сборна страница със сватбени материали за печат: покани за семействата, кумски договор и следващи материали. Всеки материал има преглед на страниците и бутон за сваляне като PDF. Светла хартиена страница със златни, светлосини и зелени орнаменти и калиграфско заглавие.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,7 @@ header{text-align:center;padding:40px 16px 18px;border-bottom:1px solid var(--li
 header svg{width:min(320px,80%);height:36px;display:block;margin:0 auto}
 h1{font:400 clamp(44px,9vw,72px)/1.05 'Great Vibes',cursive;color:var(--gold);margin:4px 0 0}
 header p{margin:6px 0 0;color:var(--muted);font-style:italic}
-main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px;display:grid;gap:24px}
 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start;
   background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 @media(max-width:860px){article{grid-template-columns:minmax(0,1fr)}}
@@ -67,31 +67,38 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 <script>
 {
 const items=[
+  {id:'pokani-semeystva',title:'Покани за семействата',sub:'За семействата Савови и Илиеви: граждански брак на 27.02.2027 и сватба през 2028.',
+   page:'pokani-a4-za-izrqzvane.html',w:1123,h:794,pages:1,
+   pdfs:[['pokani-a4-za-izrqzvane.pdf','Свали PDF: двете на A4'],['pokani-a5.pdf','Свали PDF: всяка на A5']],
+   meta:['2 покани','A5','час и място се попълват на ръка'],
+   tip:'Двете покани са една до друга на лист A4 (хоризонтално): отпечатайте в реален размер (100%) и срежете по пунктира в средата. Ако печатате на картон A5, ползвайте PDF-а „всяка на A5“.'},
   {id:'kumski-dogovor',title:'Кумски договор',sub:'За Костадин и Стефани: наем на кумове за 2 дни, с пожизнено кумство.',
-   page:'kumski-dogovor.html',pdf:'kumski-dogovor.pdf',meta:['2 страници','A4','PDF за печат']}
+   page:'kumski-dogovor.html',w:794,h:1123,pages:2,
+   pdfs:[['kumski-dogovor.pdf','Свали PDF']],meta:['2 страници','A4','PDF за печат'],
+   tip:'Свалете PDF-а и го отпечатайте на A4 в реален размер (100%), без мащабиране.'}
 ];
 const list=document.getElementById('list');
 list.innerHTML=items.map(it=>`
   <article id="${it.id}">
-    <div class="viewer" data-pages="${it.meta[0].startsWith('2')?2:1}"><iframe src="${it.page}" title="${it.title}" scrolling="no" tabindex="-1"></iframe></div>
+    <div class="viewer" data-pages="${it.pages}" data-w="${it.w}" data-h="${it.h}"><iframe src="${it.page}" title="${it.title}" scrolling="no" tabindex="-1"></iframe></div>
     <div>
       <h2>${it.title}</h2>
       <p class="sub">${it.sub}</p>
       <ul class="meta">${it.meta.map(m=>`<li>${m}</li>`).join('')}</ul>
       <div class="btns">
-        <button data-pdf="${it.pdf}" class="dl" hidden>Свали PDF</button>
+        ${it.pdfs.map(([f,l])=>`<button data-pdf="${f}" class="dl" hidden>${l}</button>`).join('')}
         <a class="btn alt" href="${it.page}" target="_blank" rel="noopener">Отвори на цял екран</a>
       </div>
       <div class="msg" aria-live="polite"></div>
-      <p class="tip">За печат: свалете PDF-а и го отпечатайте на A4 в реален размер (100%), без мащабиране.</p>
+      <p class="tip">За печат: ${it.tip}</p>
     </div>
-  </article>`).join('')+'<p class="next">Следващите покани ще се появяват тук.</p>';
+  </article>`).join('')+'<p class="next">Следващите материали ще се появяват тук.</p>';
 
 function fit(){
   for(const v of document.querySelectorAll('.viewer')){
-    const f=v.querySelector('iframe'),s=v.clientWidth/794,pages=+v.dataset.pages;
-    const h=pages*1123+(pages+1)*38;
-    f.style.height=h+'px';f.style.transform=`scale(${s})`;v.style.height=(h*s)+'px';
+    const f=v.querySelector('iframe'),w=+v.dataset.w,s=v.clientWidth/w,pages=+v.dataset.pages;
+    const h=pages*+v.dataset.h+(pages+1)*38;
+    f.style.width=w+'px';f.style.height=h+'px';f.style.transform=`scale(${s})`;v.style.height=(h*s)+'px';
   }
 }
 const ro=new ResizeObserver(fit);document.querySelectorAll('.viewer').forEach(v=>ro.observe(v));fit();
@@ -100,7 +107,7 @@ const ro=new ResizeObserver(fit);document.querySelectorAll('.viewer').forEach(v=
   let dl=null;
   try{dl=await window.claude?.use?.('downloads')}catch(e){}
   for(const b of document.querySelectorAll('.dl')){
-    const msg=b.closest('div').parentElement.querySelector('.msg');
+    const msg=b.closest('article').querySelector('.msg');
     if(!dl){msg.textContent='Свалянето не е достъпно в този изглед. Отворете страницата в claude.ai.';continue}
     b.hidden=false;
     b.addEventListener('click',async()=>{
