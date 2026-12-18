@@ -58,3 +58,8 @@ build('pokani-a5.html', 'A5',
 build('pokani-a4-za-izrqzvane.html', 'A4 landscape',
       f'<div class="sheet a4">{"".join(cards)}</div>',
       'Покани за семействата Савови и Илиеви · A4 за изрязване')
+
+# One file per family, so each invitation can be downloaded on its own.
+SLUGS = {'Савови': 'savovi', 'Илиеви': 'ilievi'}
+for f, c in zip(FAMILIES, cards):
+    build(f'pokana-{SLUGS[f]}.html', 'A5', f'<div class="sheet">{c}</div>', f'Покана за семейство {f} · A5')
