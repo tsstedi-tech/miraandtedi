@@ -127,7 +127,7 @@ h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:54pt;line-height:
   background:linear-gradient(100deg,#a67c2c 0%,#e8c874 35%,#b8913a 55%,#f0d488 75%,#9c7428 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;padding:0 3mm}
 .divider{display:block;width:66mm;height:8mm;margin:1.5mm auto 3mm}
-p{margin:0 0 2.2mm;font-size:12pt;line-height:1.33}
+p{margin:0 0 2.6mm;font-size:12.2pt;line-height:1.38}
 .content>*{flex-shrink:0}
 .intro{font-style:italic;font-size:12.4pt}
 .names{font-family:'Marck Script',cursive;color:var(--blue-dark);font-size:15pt;line-height:1}
@@ -143,8 +143,13 @@ p{margin:0 0 2.2mm;font-size:12pt;line-height:1.33}
 .when{font-weight:700;font-size:12pt;color:var(--blue-dark);margin-top:1mm}
 .where{font-size:11pt;line-height:1.25;margin-top:.6mm}
 
-.verse{font-style:italic;font-size:12.4pt;line-height:1.42;margin-bottom:3mm}
-.lead-in{font-size:12.6pt;color:var(--gold-dark);margin-top:1mm}
+.verse{font-style:italic;font-size:12.6pt;line-height:1.36;color:var(--blue-dark)}
+.lead-in{font-size:12pt;color:var(--gold-dark);font-weight:700;margin:1mm 0 1.5mm}
+.event{width:100%;border:1pt solid var(--gold);border-radius:3mm;padding:2.2mm 3mm 2.4mm;background:linear-gradient(#ffffff,#f1f8fc)}
+.e-date{font-family:'Great Vibes',cursive;font-size:25pt;color:var(--gold-dark);line-height:1.15}
+.e-date span{color:var(--blue);font-family:'Cormorant Garamond',serif;font-size:18pt;padding:0 1.5mm;vertical-align:.12em}
+.e-place{font-size:12pt;font-weight:600;color:var(--green-dark);letter-spacing:.02em}
+.content p .names{font-size:13pt}
 .sign{margin-top:auto;display:flex;align-items:center;gap:4mm}
 .sign .txt{text-align:center}
 .sign small{display:block;font-style:italic;font-size:10.5pt;color:#5d6766}
@@ -232,28 +237,19 @@ p{margin:0 0 2.2mm;font-size:12pt;line-height:1.33}
     <div class="kicker">Скъпо семейство</div>
     <h1>Савови</h1>
     <svg class="divider"><use href="#div"/></svg>
-    <p class="intro">С обич ви каним да отпразнувате с нас деня,<br>
-    в който с любов и подкрепа ще се свържем<br>и вярата си завинаги ще обвържем.</p>
-    <p class="verse">Ние сме като слънце и луна, като огън и вода –<br>
-    различни, но в сърцата ни една е любовта.</p>
-    <p class="verse">А вие сте нашата сила и опора,<br>
-    като вятър, който ни води с жажда и воля.<br>
-    Вашата подкрепа ни дава крила<br>
-    и като звезда озарява пътя ни със светлина.</p>
-    <p class="lead-in"><b>С вас искаме да споделим тези специални дни:</b></p>
-    <div class="days">
-      <div class="day">
-        <div class="d-label">Граждански брак</div>
-        <div class="d-val">27.02.2027</div>
-        <div class="d-note">подписваме официално</div>
-        <div class="when">от 13:00 ч.</div>
-        <div class="where">Обредна зала „Традиция“<br>гр. София</div>
-      </div>
-      <div class="day b">
-        <div class="d-label">Сватба</div>
-        <div class="d-val">2028</div>
-        <div class="d-note">точната дата ще научите първи – обещаваме!</div>
-      </div>
+    <p>Ние, <span class="names">Мирела и Теодор</span>, с много любов ви каним да споделите с нас един от най-красивите
+    и вълнуващи дни в живота ни – деня, в който ще си кажем заветното „Да“ и с обич, вяра и обещание
+    ще свържем пътищата си завинаги.</p>
+    <p class="verse">Ние сме като слънцето и луната, като огъня и водата – различни по своята същност,
+    но обединени от една голяма любов.</p>
+    <p>А вие сте нашата опора, нашата сила и вдъхновение. Вие сте онези, които ни дават крила,
+    озаряват пътя ни и ни напомнят, че любовта е още по-красива, когато е споделена с най-близките ни хора.</p>
+    <p>Затова искаме именно с вас да споделим този незабравим миг и да превърнем деня в скъп спомен,
+    който ще носим в сърцата си завинаги.</p>
+    <p class="lead-in">Очакваме ви с много обич на:</p>
+    <div class="event">
+      <div class="e-date">27.02.2027 г. <span>|</span> 13:00 ч.</div>
+      <div class="e-place">Обредна зала „Триадица“ · гр. София</div>
     </div>
     <div class="sign">
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
@@ -270,7 +266,7 @@ p{margin:0 0 2.2mm;font-size:12pt;line-height:1.33}
       <use href="#lf" transform="translate(60,84) rotate(20) scale(.6)"/>
     </g>
   </svg>
-      <div class="txt"><small>С обич,</small><span class="names">Мира и Теодор</span></div>
+      <div class="txt"><small>С обич,</small><span class="names">Мирела и Теодор</span></div>
     </div>
   </div>
 </section>
@@ -280,28 +276,19 @@ p{margin:0 0 2.2mm;font-size:12pt;line-height:1.33}
     <div class="kicker">Скъпо семейство</div>
     <h1>Илиеви</h1>
     <svg class="divider"><use href="#div"/></svg>
-    <p class="intro">С обич ви каним да отпразнувате с нас деня,<br>
-    в който с любов и подкрепа ще се свържем<br>и вярата си завинаги ще обвържем.</p>
-    <p class="verse">Ние сме като слънце и луна, като огън и вода –<br>
-    различни, но в сърцата ни една е любовта.</p>
-    <p class="verse">А вие сте нашата сила и опора,<br>
-    като вятър, който ни води с жажда и воля.<br>
-    Вашата подкрепа ни дава крила<br>
-    и като звезда озарява пътя ни със светлина.</p>
-    <p class="lead-in"><b>С вас искаме да споделим тези специални дни:</b></p>
-    <div class="days">
-      <div class="day">
-        <div class="d-label">Граждански брак</div>
-        <div class="d-val">27.02.2027</div>
-        <div class="d-note">подписваме официално</div>
-        <div class="when">от 13:00 ч.</div>
-        <div class="where">Обредна зала „Традиция“<br>гр. София</div>
-      </div>
-      <div class="day b">
-        <div class="d-label">Сватба</div>
-        <div class="d-val">2028</div>
-        <div class="d-note">точната дата ще научите първи – обещаваме!</div>
-      </div>
+    <p>Ние, <span class="names">Мирела и Теодор</span>, с много любов ви каним да споделите с нас един от най-красивите
+    и вълнуващи дни в живота ни – деня, в който ще си кажем заветното „Да“ и с обич, вяра и обещание
+    ще свържем пътищата си завинаги.</p>
+    <p class="verse">Ние сме като слънцето и луната, като огъня и водата – различни по своята същност,
+    но обединени от една голяма любов.</p>
+    <p>А вие сте нашата опора, нашата сила и вдъхновение. Вие сте онези, които ни дават крила,
+    озаряват пътя ни и ни напомнят, че любовта е още по-красива, когато е споделена с най-близките ни хора.</p>
+    <p>Затова искаме именно с вас да споделим този незабравим миг и да превърнем деня в скъп спомен,
+    който ще носим в сърцата си завинаги.</p>
+    <p class="lead-in">Очакваме ви с много обич на:</p>
+    <div class="event">
+      <div class="e-date">27.02.2027 г. <span>|</span> 13:00 ч.</div>
+      <div class="e-place">Обредна зала „Триадица“ · гр. София</div>
     </div>
     <div class="sign">
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
@@ -318,7 +305,7 @@ p{margin:0 0 2.2mm;font-size:12pt;line-height:1.33}
       <use href="#lf" transform="translate(60,84) rotate(20) scale(.6)"/>
     </g>
   </svg>
-      <div class="txt"><small>С обич,</small><span class="names">Мира и Теодор</span></div>
+      <div class="txt"><small>С обич,</small><span class="names">Мирела и Теодор</span></div>
     </div>
   </div>
 </section></div>
